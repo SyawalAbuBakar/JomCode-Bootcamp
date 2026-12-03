@@ -1,8 +1,9 @@
 ## Example 1: Number each post.
 print("Example 1: Number each post.")
-titles = ["Hello", "Launch"]
-for number, title in enumerate(titles, start=100):
+titles = ["Hello", "Launch", "Goodbye", "Welcome", "Farewell"]
+for number, title in enumerate(titles, start=1): ## Enumerate the titles to get their index and title
     print(f"{number}. {title}")
+   
 
 ## Example 2: Filter and transform.
 print("")
