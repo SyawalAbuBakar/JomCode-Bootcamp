@@ -12,8 +12,8 @@ print(preview(" Hello world "))
 print(preview(" Hello world ", limit=10))
 
 ### Example 2: Return several results.
-print("")
-print("Example 2: Return several results.")
+
+print("\nExample 2: Return several results.")
 
 def clean_fields(title, body):
     return title.strip(), body.strip()
@@ -23,8 +23,8 @@ print(title)
 print(body)
 
 ### Example 3: Local scope.
-print("")
-print("Example 3: Local scope.")
+
+print("\nExample 3: Local scope.")
 
 title = "Outside"
 def label():
@@ -34,8 +34,8 @@ print(label())
 print(title)
 
 ### Example 4: Guard clauses.
-print("")
-print("Example 4: Guard clauses.")
+
+print("\nExample 4: Guard clauses.")
 
 def can_edit(user_id, author_id):
     if user_id is None:

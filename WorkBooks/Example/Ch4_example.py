@@ -10,8 +10,8 @@ else:
     print("Check title")
 
 ## Example 2: Choose one status
-print("")
-print("Example 2")
+
+print("\nExample 2")
 
 views = 100
 if views == 0:
@@ -23,8 +23,8 @@ else:
 print(label)
 
 ### Example 3: Ownership decision
-print("")
-print("Example 3")
+
+print("\nExample 3")
 
 signed_in = True
 user_id = "user-a"
@@ -34,8 +34,8 @@ print(can_edit)
 print(not signed_in) ## Returns True if the user is not signed in
 
 ### Example 4: Missing and empty values
-print("")   
-print("Example 4")
+ 
+print("\nExample 4")
 
 image_path = None
 if image_path is None:
