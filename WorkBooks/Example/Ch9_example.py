@@ -4,7 +4,7 @@ print("Example 1: Handle a known conversion error")
 
 def parse_count(text): 
     try:
-        return str(text)
+        return int(text)
     except ValueError:
         return None
 
@@ -22,9 +22,9 @@ def clean_title(text):
     return title
 
 try:
-    clean_title(  "   ")
-except ValueError as e: 
-    print(e)
+    clean_title("   ")
+except ValueError as error: 
+    print(error)
 
 ### Example 3:  Boundary assertions
 
