@@ -17,7 +17,7 @@ class PostInput(BaseModel):
     title: str = Field(min_length=1, max_length=160)
 body: str = Field(min_length=1, max_length=20000)
 
-@app.post("/posts", status_code=201) ## 
+@app.post("/posts", status_code=201) 
 def create_post(payload: PostInput):
     return {"id": 1, **payload.model_dump()}
 
