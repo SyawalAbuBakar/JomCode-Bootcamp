@@ -20,7 +20,7 @@ class Credentials(BaseModel):
 @app.post("/signup")
 def signup(payload: Credentials):
     try:
-        result = client().auth.sign_up(payload.model_dump())
+        result = client().auth.sign_up(payload.model_dump()) 
         return {"user_id": str(result.user.id),
                 "confirmation_required": result.session is None}
     except Exception as error:

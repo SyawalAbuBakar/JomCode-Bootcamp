@@ -1,0 +1,57 @@
+// import { useState } from 'react';
+
+// export function useRequest() {
+//   const [busy, setBusy] = useState(false);
+//   const [error, setError] = useState('');
+//   const [message, setMessage] = useState('');
+
+//   async function run(action, successMessage = '') {
+//     setBusy(true);
+//     setError('');
+//     setMessage('');
+
+//     try {
+//       const result = await action();
+//       if (successMessage) setMessage(successMessage);
+//       return result;
+//     } catch (failure) {
+//       setError(failure.message || 'Request failed');
+//       return null;
+//     } finally {
+//       setBusy(false);
+//     }
+//   }
+
+//   return { busy, error, message, run };
+// }
+import { useRef, useState } from 'react';
+
+export function useRequest() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const requestInProgress = useRef(false);
+
+  async function run(action, successMessage = '') {
+    if (requestInProgress.current) return null;
+
+    requestInProgress.current = true;
+    setBusy(true);
+    setError('');
+    setMessage('');
+
+    try {
+      const result = await action();
+      if (successMessage) setMessage(successMessage);
+      return result;
+    } catch (failure) {
+      setError(failure.message || 'Request failed');
+      return null;
+    } finally {
+      requestInProgress.current = false;
+      setBusy(false);
+    }
+  }
+
+  return { busy, error, message, run };
+}
